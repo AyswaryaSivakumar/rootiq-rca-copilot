@@ -110,27 +110,7 @@ RootIQ follows a modular architecture where each component has a clearly defined
 
 **High-Level Architecture**
 
-```
-flowchart TD
-    A[Engineer] --> B[React Frontend]
-    B --> C[Express Backend]
-    C --> D[n8n Workflow]
-    D --> E[Supabase]
-    E --> D
-    D --> F[Gemini AI]
-    F --> G[Validation and AI Audit]
-    G --> H{Validation Result}
-    H -->|Valid| I[Save Investigation Output]
-    H -->|Invalid| J[Save Rejection and Errors]
-    I --> E
-    J --> E
-    E --> B
-    B --> K[Evidence and RCA Results]
-    K --> L[Human Review]
-    L --> M[Review Decision]
-    M --> E
-    E --> N[RCA Report]
-```
+!RootIQ Architecture Infographic.png
 
 ### End-to-End Application Flow
 
