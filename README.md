@@ -110,7 +110,8 @@ RootIQ follows a modular architecture where each component has a clearly defined
 
 **High-Level Architecture**
 
-!RootIQ Architecture Infographic.png
+<img width="1536" height="1024" alt="RootIQ Architecture Infographic" src="https://github.com/user-attachments/assets/89c7bef9-9af2-4b4a-b348-2235778c7843" />
+
 
 ### End-to-End Application Flow
 
