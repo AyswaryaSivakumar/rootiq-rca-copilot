@@ -51,24 +51,6 @@ The application is **decision support, not autonomous operations software**. It 
 
 ### 3.1 High-level request and data flow
 
-```
-flowchart TD
-    A[Engineer opens RootIQ] --> B[React loads incidents from Supabase]
-    B --> C[Engineer selects an incident]
-    C --> D[React loads canonical evidence]
-    D --> E[Engineer starts investigation]
-    E --> F[React calls Express POST /api/investigate]
-    F --> G[Express forwards incident_id to n8n]
-    G --> H[n8n retrieves incident data and evidence]
-    H --> I[Gemini generates structured RCA analysis]
-    I --> J[Workflow validation and audit]
-    J --> K[Investigation output is saved in Supabase]
-    K --> L[React retrieves investigation output]
-    L --> M[UI displays RCA, evidence and validation]
-    M --> N[Human reviewer makes a decision]
-    N --> O[Review decision is saved in Supabase]
-    O --> P[RCA report displays the review outcome]
-```
 <img width="574" height="3280" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/64c2582e-3e99-4f13-b517-2c40b8473bd3" />
 
 ### 3.2 Responsibilities by layer
