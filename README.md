@@ -306,15 +306,17 @@ RootIQ uses separate hosting platforms for the frontend and backend.
 
 ## 9. Documentation
 
-Detailed implementation and application behaviour are documented separately to keep the main README concise.
+The repository’s `docs/` folder contains the following project documentation and presentation assets.
 
-| Documentation | Description |
+| Documentation / Asset | Description |
 | --- | --- |
-| UI & Application Documentation | Screen descriptions, application workflows, UI behaviour, investigation lifecycle and error handling |
-| Human Review & RLS | Human review decisions, validation gating and RLS security considerations |
-| Validation & Safeguards | Output validation, evidence checks and anti-hallucination controls |
-| Environment Configuration | Environment variable details and security guidance |
-| Quality Checklist | Application and release acceptance checklist |
+| RootIQ UI Documentation | User interface and application documentation |
+| AI Investigation Engine Documentation | Documentation for the AI investigation engine |
+| RCA Evaluation Documentation | Documentation for RCA evaluation |
+| RootIQ Architecture Infographic | High-level architecture visual |
+| RootIQ KRA Level 1 | KRA Level 1 document |
+| RootIQ Poster | Project poster |
+| RootIQ Slide Deck | Project presentation slides |
 
 ---
 
