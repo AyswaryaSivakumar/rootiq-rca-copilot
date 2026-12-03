@@ -141,49 +141,83 @@ RootIQ follows a modular architecture where each component has a clearly defined
 
 ## 4. Repository Structure
 
-The following represents the key application files and documentation structure.
-
 ```
-RootIQ/
-│
-├── src/
-│   ├── components/
-│   │   ├── ErrorBoundary.jsx
-│   │   └── IncidentDetailsModal.jsx
-│   │
-│   ├── pages/
-│   │   ├── IncidentSelection.jsx
-│   │   ├── EmptyState.jsx
-│   │   ├── InvestigationProgress.jsx
-│   │   ├── InvestigationResults.jsx
-│   │   ├── EvidenceDetails.jsx
-│   │   ├── HumanReview.jsx
-│   │   ├── RCAReport.jsx
-│   │   └── ErrorState.jsx
-│   │
-│   ├── services/
-│   │   ├── incidentService.js
-│   │   ├── evidenceService.js
-│   │   ├── investigationService.js
-│   │   ├── hypothesisUtils.js
-│   │   ├── reviewService.js
-│   │   └── validationDisplayUtils.js
-│   │
-│   └── App.tsx
-│
-├── docs/
-│   └── UI-Documentation.md
-│
-├── server.ts
-├── package.json
-├── package-lock.json
-├── vite.config.ts
-├── tsconfig.json
+rootiq-rca-copilot/
+├── README.md
 ├── .gitignore
-└── README.md
+│
+├── frontend/                          # React + Vite app with Express server
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ErrorBoundary.jsx
+│   │   │   ├── EvidenceChip.jsx
+│   │   │   ├── Header.jsx
+│   │   │   ├── IncidentDetailsModal.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── StatusStates.jsx
+│   │   │   └── ValidationDetailsPanel.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── IncidentSelection.jsx
+│   │   │   ├── EmptyState.jsx
+│   │   │   ├── InvestigationProgress.jsx
+│   │   │   ├── InvestigationResults.jsx
+│   │   │   ├── EvidenceDetails.jsx
+│   │   │   ├── HumanReview.jsx
+│   │   │   ├── RCAReport.jsx
+│   │   │   └── ErrorState.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── incidentService.js
+│   │   │   ├── evidenceService.js
+│   │   │   ├── evidenceLabels.js
+│   │   │   ├── investigationService.js
+│   │   │   ├── hypothesisUtils.js
+│   │   │   ├── validationService.js
+│   │   │   ├── validationDisplayUtils.js
+│   │   │   ├── reviewService.js
+│   │   │   ├── flowGuards.js
+│   │   │   ├── n8nService.js
+│   │   │   └── supabaseClient.js
+│   │   │
+│   │   ├── tests/
+│   │   │   ├── humanReview.selftest.js
+│   │   │   └── validationFlow.selftest.js
+│   │   │
+│   │   ├── dev/
+│   │   │   └── selfTest.js
+│   │   │
+│   │   ├── App.tsx
+│   │   ├── main.tsx
+│   │   └── index.css
+│   │
+│   ├── public/assets/aistudio/        # UI screenshots and storyboards
+│   ├── server.ts                      # Express server and n8n proxy
+│   ├── index.html
+│   ├── package.json
+│   ├── bun.lock
+│   ├── vite.config.ts
+│   ├── tsconfig.json
+│   ├── vercel.json
+│   ├── metadata.json
+│   └── .env.example
+│
+├── n8n/
+│   ├── README.md                      # Webhook integration contract
+│   └── workflows/
+│       ├── rootiq-rca-validation-workflow.json
+│       └── rootiq-rca-validation-workflow.png
+│
+└── docs/
+    ├── RootIQ_UI_Documentation.md
+    ├── RootIQ_AI_Investigation_Engine_Documentation.docx
+    ├── RootIQ_RCA_Evaluation_Documentation.docx
+    ├── RootIQ_TestCases_Covered.docx
+    ├── RootIQ_KRA_Level1.pdf
+    ├── RootIQ Architecture Infographic.png
+    ├── RootIQ_Poster.png
+    └── RootIQ_Slide_Deck.pptx
 ```
-
-*Note: This is a documentation-oriented representation of the key files described in the application implementation. Refer to the actual repository for the complete file and configuration structure.*
 
 ---
 
@@ -206,7 +240,7 @@ Before running RootIQ locally, ensure the following are available:
 
 ```
 git clone https://github.com/AyswaryaSivakumar/rootiq-rca-copilot.git
-cd RootIQ
+cd rootiq-rca-copilot/frontend
 ```
 
 ### Step 2: Install Dependencies
@@ -217,7 +251,11 @@ npm install
 
 ### Step 3: Configure Environment Variables
 
-Create a `.env` file in the project root and configure the required values.
+Copy the example file and fill in your values.
+
+```
+cp .env.example .env
+```
 
 ```
 VITE_SUPABASE_URL=your_supabase_project_url
@@ -225,7 +263,11 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 N8N_WEBHOOK_URL=your_n8n_webhook_url
 ```
 
-### Step 4: Start the Development Server
+### Step 4: Import the n8n Workflow
+
+Import `n8n/workflows/rootiq-rca-validation-workflow.json` into your n8n instance and copy its webhook URL into `N8N_WEBHOOK_URL`. See `n8n/README.md` for the webhook contract.
+
+### Step 5: Start the Development Server
 
 ```
 npm run dev
@@ -233,7 +275,7 @@ npm run dev
 
 The application starts with the Express and Vite development setup on port `3000`.
 
-### Step 5: Verify the Application
+### Step 6: Verify the Application
 
 - Open the local application.
 - Verify Supabase connectivity.
@@ -245,18 +287,21 @@ The application starts with the Express and Vite development setup on port `3000
 
 ### Available Scripts
 
+Run these from the `frontend/` folder.
+
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run lint` | Run TypeScript checks |
 | `npm run build` | Generate production build in `dist/` |
+| `npm run preview` | Preview the production build |
 | `npm start` | Start the Express server |
 
 ---
 
 ## 7. Environment Variables
 
-RootIQ uses environment variables to configure database connectivity and workflow integration.
+RootIQ uses environment variables to configure database connectivity and workflow integration. A template is available at `frontend/.env.example`.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
@@ -313,6 +358,7 @@ The repository’s `docs/` folder contains the following project documentation a
 | RootIQ UI Documentation | User interface and application documentation |
 | AI Investigation Engine Documentation | Documentation for the AI investigation engine |
 | RCA Evaluation Documentation | Documentation for RCA evaluation |
+| RootIQ Test Cases Covered | Test cases covered for the application |
 | RootIQ Architecture Infographic | High-level architecture visual |
 | RootIQ KRA Level 1 | KRA Level 1 document |
 | RootIQ Poster | Project poster |
